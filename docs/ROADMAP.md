@@ -141,7 +141,12 @@ Her faz sonunda: çalışan kod → ne yaptığımızın ve kavramların açıkl
   `detect_differences` (tüm zincir), `draw_boxes` (kırmızı, 2 px). Örnek çiftte 5 değişiklik → 5 kutu,
   aynı resimde 0 kutu, ~11 ms. Not: yerel klasör kaybolduğu için repo 2026-11-20'de
   `~/Desktop/ÜNİ/4.Sınıf/Ceng376-Image Processing/visual-difference-analysis` altına yeniden indirildi.
-- [ ] Faz 4 — Streamlit arayüzü
+- [x] **Faz 4 — Streamlit arayüzü** — 2026-12-16: `app.py` → iki `file_uploader` (PNG/JPG),
+  `detect_differences` + `draw_boxes`, PDF'teki gibi üç sütun (Earlier / Updated / Detected differences),
+  BGR→RGB dönüşümü, kaç değişiklik bulunduğu mesajı. Hatalar kırmızı kutuda: bozuk dosya (dosya adıyla),
+  boyut farkı; aynı iki resimde "No differences found". Tarayıcıda gerçek yüklemeyle denendi.
+  Not: Masaüstü iCloud ile eşitlendiği için `.venv` dosyaları buluta gönderilmiş ve importlar takılıyordu;
+  yerelde ortam `.venv.nosync` klasörüne kuruldu, `.venv` ona işaret ediyor (iCloud `.nosync` klasörlerini eşitlemez).
 - [ ] Faz 5 — Son kontrol ve teslim
 
 ## 7. Açık sorular

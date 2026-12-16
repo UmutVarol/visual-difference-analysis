@@ -94,7 +94,7 @@ Windows'ta `.venv/bin/` yerine `.venv\Scripts\` kullanın.
 - [x] Görüntüleri okuma ve boyut kontrolü
 - [x] Piksel farkı ve eşikleme
 - [x] Morfoloji, kontur ve bounding box
-- [ ] Streamlit arayüzü
+- [x] Streamlit arayüzü
 - [ ] Son kontrol
 
 ---
@@ -179,5 +179,5 @@ To regenerate the sample image pair: `.venv/bin/python samples/make_samples.py`
 - [x] Image loading and size check
 - [x] Pixel differencing and thresholding
 - [x] Morphology, contours and bounding boxes
-- [ ] Streamlit interface
+- [x] Streamlit interface
 - [ ] Final review
