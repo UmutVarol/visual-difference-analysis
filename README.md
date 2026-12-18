@@ -9,6 +9,18 @@
 
 [Türkçe](#türkçe) · [English](#english)
 
+| Document / Doküman | Link |
+|---|---|
+| Project report / Proje raporu | [docs/REPORT.md](docs/REPORT.md) · [PDF](docs/report.pdf) |
+| Presentation (5 pages) / Sunum (5 sayfa) | [docs/presentation.pdf](docs/presentation.pdf) |
+
+| File / Dosya | Purpose / Amaç |
+|---|---|
+| [`visual_diff.py`](visual_diff.py) | Image processing: difference → threshold → morphology → contours → boxes / Görüntü işleme adımları |
+| [`app.py`](app.py) | Streamlit user interface / Streamlit arayüzü |
+| [`samples/`](samples) | Sample screenshots and the script that draws them / Örnek ekran görüntüleri ve onları çizen script |
+| [`docs/`](docs) | Report, presentation, figures, development log / Rapor, sunum, görseller, geliştirme günlüğü |
+
 | Earlier version / Önceki sürüm | Updated version / Güncel sürüm |
 |---|---|
 | ![Earlier version](samples/before.png) | ![Updated version](samples/after.png) |

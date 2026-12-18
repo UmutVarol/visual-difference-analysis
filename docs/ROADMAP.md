@@ -155,9 +155,15 @@ Her faz sonunda: çalışan kod → ne yaptığımızın ve kavramların açıkl
   başlık metni, fiyat + buton rengi (birbirine yakın, tek kutu) ve 14 px aşağı kayan alt bilgi → 3 kutu;
   aynı sayfanın iki ayrı ekran görüntüsü → 0 kutu. README'ye sonuç görseli (`samples/result.png`),
   kullanım adımları ve doğru sonuç için ipuçları eklendi.
+- [x] **Teslim hazırlığı** — 2026-12-18: Hocanın e-postasındaki asgari koşullar karşılandı.
+  Proje raporu İngilizce olarak `docs/REPORT.md` dosyasına yazıldı, PDF'i `docs/report.pdf`.
+  Sunum en fazla 5 sayfa olması gerektiği için tam 5 sayfa: `docs/presentation.pdf`, kaynağı
+  `docs/presentation.html`. Sunum ve rapor görselleri `docs/images/` altında; arayüz ekran görüntüsü
+  gerçek yüklemeyle alındı. README'ye doküman ve dosya tabloları eklendi. Türkçe çalışma dökümanı
+  repoya konmadı, ders klasöründe duruyor.
 
 ## 7. Açık sorular
 
-- Teslim tarihi?
+- ~~Teslim tarihi?~~ Sunum 24 Aralık 13:30, C300 (laptop + Mac için ekran adaptörü)
 - Zeynep hangi işletim sisteminde çalışıyor?
 - ~~GitHub reposu var mı?~~ Var: github.com/UmutVarol/visual-difference-analysis
