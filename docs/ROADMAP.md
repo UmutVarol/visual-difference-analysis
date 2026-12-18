@@ -147,10 +147,17 @@ Her faz sonunda: çalışan kod → ne yaptığımızın ve kavramların açıkl
   boyut farkı; aynı iki resimde "No differences found". Tarayıcıda gerçek yüklemeyle denendi.
   Not: Masaüstü iCloud ile eşitlendiği için `.venv` dosyaları buluta gönderilmiş ve importlar takılıyordu;
   yerelde ortam `.venv.nosync` klasörüne kuruldu, `.venv` ona işaret ediyor (iCloud `.nosync` klasörlerini eşitlemez).
-- [ ] Faz 5 — Son kontrol ve teslim
+- [x] **Faz 5 — Son kontrol ve teslim** — 2026-12-18: GitHub'dan boş klasöre sıfırdan indirilip README
+  adımlarıyla kuruldu (Python 3.13.2, `pip install -r requirements.txt`), uygulama hatasız açıldı.
+  `make_samples.py` aynı örnek dosyaları birebir yeniden üretiyor. Örnek çift: 5 değişikliğin 5'i yakalandı,
+  ~19 ms; aynı resimde 0 kutu. JPEG (kalite 75): yine 5 kutu, kutular birkaç piksel büyük.
+  1920x6000 tam sayfa görüntü: ~130 ms. Gerçek web sayfası testi (headless Chrome ile iki ekran görüntüsü):
+  başlık metni, fiyat + buton rengi (birbirine yakın, tek kutu) ve 14 px aşağı kayan alt bilgi → 3 kutu;
+  aynı sayfanın iki ayrı ekran görüntüsü → 0 kutu. README'ye sonuç görseli (`samples/result.png`),
+  kullanım adımları ve doğru sonuç için ipuçları eklendi.
 
 ## 7. Açık sorular
 
 - Teslim tarihi?
 - Zeynep hangi işletim sisteminde çalışıyor?
-- GitHub reposu var mı?
+- ~~GitHub reposu var mı?~~ Var: github.com/UmutVarol/visual-difference-analysis

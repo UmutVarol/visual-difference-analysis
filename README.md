@@ -13,6 +13,10 @@
 |---|---|
 | ![Earlier version](samples/before.png) | ![Updated version](samples/after.png) |
 
+**Detected differences / Bulunan farklar**
+
+![Detected differences](samples/result.png)
+
 ---
 
 ## Türkçe
@@ -84,9 +88,26 @@ python3 -m venv .venv
 .venv/bin/streamlit run app.py
 ```
 
-Windows'ta `.venv/bin/` yerine `.venv\Scripts\` kullanın.
+Windows'ta `python3` yerine `python`, `.venv/bin/` yerine `.venv\Scripts\` kullanın.
 
 Örnek görüntü çiftini yeniden üretmek için: `.venv/bin/python samples/make_samples.py`
+
+### Kullanım
+
+1. `streamlit run` komutundan sonra tarayıcıda açılan sayfaya gidin (genellikle
+   http://localhost:8501).
+2. **Earlier version** alanına önceki, **Updated version** alanına güncel ekran görüntüsünü
+   yükleyin. Denemek için `samples/before.png` ve `samples/after.png` kullanılabilir.
+3. Sayfa üç görüntüyü yan yana gösterir: önceki sürüm, güncel sürüm ve değişen alanları
+   kırmızı çerçeveyle işaretlenmiş güncel sürüm.
+
+En doğru sonuç için:
+
+- İki ekran görüntüsünü aynı tarayıcıda, aynı pencere boyutunda ve aynı yakınlaştırma
+  (zoom) ayarında alın.
+- PNG kullanın. JPEG de çalışır, ancak sıkıştırma çerçeveleri biraz büyütebilir.
+- Birbirine çok yakın değişiklikler (yaklaşık 25 pikselden az aralıkla) tek çerçevede
+  birleşir.
 
 ### Proje durumu
 
@@ -95,7 +116,7 @@ Windows'ta `.venv/bin/` yerine `.venv\Scripts\` kullanın.
 - [x] Piksel farkı ve eşikleme
 - [x] Morfoloji, kontur ve bounding box
 - [x] Streamlit arayüzü
-- [ ] Son kontrol
+- [x] Son kontrol
 
 ---
 
@@ -169,9 +190,25 @@ python3 -m venv .venv
 .venv/bin/streamlit run app.py
 ```
 
-On Windows, use `.venv\Scripts\` instead of `.venv/bin/`.
+On Windows, use `python` instead of `python3` and `.venv\Scripts\` instead of `.venv/bin/`.
 
 To regenerate the sample image pair: `.venv/bin/python samples/make_samples.py`
+
+### Usage
+
+1. After `streamlit run`, open the page shown in the terminal (usually
+   http://localhost:8501).
+2. Upload the earlier screenshot to **Earlier version** and the updated one to
+   **Updated version**. You can try it with `samples/before.png` and `samples/after.png`.
+3. The page shows three images side by side: the earlier version, the updated version, and
+   the updated version with the changed areas outlined in red.
+
+For the most accurate results:
+
+- Take both screenshots in the same browser, with the same window size and zoom level.
+- Use PNG. JPEG also works, but compression can make the boxes slightly larger.
+- Changes that are very close together (less than about 25 pixels apart) are merged into
+  one box.
 
 ### Project status
 
@@ -180,4 +217,4 @@ To regenerate the sample image pair: `.venv/bin/python samples/make_samples.py`
 - [x] Pixel differencing and thresholding
 - [x] Morphology, contours and bounding boxes
 - [x] Streamlit interface
-- [ ] Final review
+- [x] Final review
