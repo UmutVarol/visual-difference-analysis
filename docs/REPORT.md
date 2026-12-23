@@ -58,13 +58,15 @@ The tool runs the same five steps on every pair of images:
 Pixel differencing → Thresholding → Morphology → Contours → Bounding boxes
 ```
 
-The figures below use the sample pair in `samples/`, which contains five known changes:
+The figures below use the sample pair in `samples/`: two screenshots of a small coffee shop page
+that we wrote for this project. The updated version contains six known changes:
 
-1. A "NEW" badge was removed from the Revenue card.
-2. A "NEW" badge was added to the Orders card.
-3. The Revenue value changed from 48,920 to 52,340.
-4. The Export button changed from blue to green.
-5. The word "Cancelled" changed from dark red to dark green.
+1. The number in the cart changed from 2 to 3.
+2. The "Shop coffee" button changed from red to green.
+3. The "NEW" badge was removed from the first product.
+4. A "NEW" badge was added to the third product.
+5. The price of the first product changed from $14.50 to $24.90.
+6. The text "Last 5 bags" changed from dark red to dark green.
 
 | Earlier version (crop) | Updated version (crop) |
 |---|---|
@@ -98,14 +100,14 @@ change*.
 *Difference map (brightened for display). Only the changed areas are not black.*
 
 **Why not convert to grayscale first?** Many tutorials convert both images to gray before
-comparing. We found that this hides some color changes. The "Cancelled" text changed from dark
+comparing. We found that this hides some color changes. The "Last 5 bags" text changed from dark
 red (B, G, R = 0, 0, 196) to dark green (0, 100, 0). OpenCV's gray conversion turns **both**
 colors into the same gray value, **59**, so the change disappears completely:
 
 | Before | After | Changed pixels with grayscale | Changed pixels with color channels |
 |---|---|---|---|
 | ![](images/gray_before.png) | ![](images/gray_after.png) | ![](images/gray_mask_grayscale.png) | ![](images/gray_mask_color.png) |
-| | | **0 pixels** | **1,048 pixels** |
+| | | **0 pixels** | **499 pixels** |
 
 Comparing the three color channels separately catches this change.
 
@@ -125,14 +127,14 @@ same window size and zoom, the unchanged pixels are **exactly** identical (diffe
 threshold therefore does not create false alarms, and it lets us catch even a very small color
 change.
 
-Notice that only the digits that really changed are white. The last digit "0" of 48,920 and
-52,340 is the same in both images, so it is not marked.
+Notice that only the digits that really changed are white. In $14.50 → $24.90 the "4" and the
+last "0" are the same in both images, so they stay black.
 
 ### 4.4 Step 3 — Morphology (merging nearby pixels)
 
-After thresholding, one change is often split into many small white pieces. For example, each
-digit of the new Revenue value is a separate piece. If we drew a box around every piece, one
-change would get many boxes.
+After thresholding, one change is often split into several white pieces. For example, the two
+changed digits of the price are separate pieces, with the unchanged "4" between them. If we drew
+a box around every piece, one change would get several boxes.
 
 **Morphology** means changing the shape of the white areas. We use an operation called
 **closing** (`cv2.morphologyEx` with `MORPH_CLOSE`). Closing first grows the white areas
@@ -142,15 +144,15 @@ it was, so the boxes stay tight around the change.
 
 ![After morphology](images/step4_morphology.png)
 
-*After closing: the digits of the Revenue value form one solid region.*
+*After closing: the changed digits of the price form one solid region.*
 
 We chose the kernel size by testing:
 
 | Kernel size | Number of boxes on the sample pair | Result |
 |---|---|---|
-| no morphology | 10 | the Revenue number is split into several boxes |
-| 5 – 15 | 6 | the Revenue number is still split in two |
-| **25** | **5** | **one box per change** |
+| no morphology | 9 | several changes are split into pieces |
+| 5 – 23 | 7 | the price is still split in two |
+| **25** | **6** | **one box per change** |
 
 We also compared closing with plain dilation. Dilation alone also merges the pieces, but the
 boxes become larger than the actual change. Closing gives tighter boxes.
@@ -173,7 +175,11 @@ in red on a copy of the updated screenshot with `cv2.rectangle`.
 
 ![Bounding boxes](images/step5_boxes.png)
 
-*Final result: one box for every change.*
+*Final result: one box for every change. (The other two changes, the button and
+the cart number, are outside this crop; see `samples/result.png`.)*
+
+The price box shows both effects: the last "0" is outside the box because it did not change, while
+the unchanged "4" is inside because closing joined the changed digits on both sides of it.
 
 ## 5. Implementation
 
@@ -196,9 +202,9 @@ visual-difference-analysis/
 ├── visual_diff.py      image-processing functions (the five steps)
 ├── requirements.txt    exact library versions
 ├── samples/
-│   ├── make_samples.py script that draws the sample screenshots
-│   ├── before.png      earlier version
-│   ├── after.png       updated version (five known changes)
+│   ├── before.html, after.html   the two versions of the sample page
+│   ├── before.png      screenshot of the earlier version
+│   ├── after.png       screenshot of the updated version (six known changes)
 │   └── result.png      detected differences
 └── docs/
     ├── REPORT.md         this report (report.pdf is the same report as PDF)
@@ -241,7 +247,7 @@ PNG and JPG files. When both files are uploaded, the page shows:
 Errors are shown in a red message instead of crashing: a file that cannot be read as an image
 (with its file name), and two images of different sizes (with both sizes). One detail: OpenCV
 stores colors as B, G, R, but the browser expects R, G, B. The images are converted before they
-are displayed; otherwise the blue button would appear orange.
+are displayed; otherwise the orange badge would appear blue.
 
 ## 6. Results
 
@@ -249,29 +255,29 @@ are displayed; otherwise the blue button would appear orange.
 
 | Test | Result |
 |---|---|
-| Sample pair (5 known changes) | **5 of 5** changes found, **0** false boxes |
+| Sample pair (6 known changes) | **6 of 6** changes found, **0** false boxes |
 | Same image compared with itself | 0 boxes ("No differences found.") |
 | Processing time, 1280 × 800 | about 10–20 ms |
-| Processing time, full-page 1920 × 6000 | about 130 ms |
-| Same pair saved as JPEG (quality 75) | still 5 boxes, a few pixels larger |
+| Processing time, full-page 1920 × 6000 | about 120 ms |
+| Same pair saved as JPEG (quality 75) | still 6 boxes, up to about 10 pixels larger |
 | Images of different sizes | clear error message, no crash |
 | Broken or empty file | clear error message with the file name, no crash |
 
-Before thresholding, the difference showed 10,477 changed pixels, and every one of them was
-inside the five changed areas. Not a single pixel outside them was marked.
+After thresholding, 11,904 pixels were marked as changed, and every one of them was inside the six
+boxes. Not a single pixel outside them was marked.
 
-### 6.2 A real web page
+### 6.2 A second page: moved content
 
-The sample screenshots are drawn by our own script, so they are very "clean". To check the tool
-on a real browser rendering, we wrote a small web page and took two screenshots of it with Google
-Chrome at the same window size. In the updated version we changed the campaign title, the price,
-the button color, and moved the footer 14 pixels down.
+In the sample pair everything stays in its place. To see what happens when something moves, we
+wrote a second web page and took two screenshots of it with Google Chrome at the same window size.
+In the updated version we changed the campaign title, the price, the button color, and moved the
+footer 14 pixels down.
 
 | Earlier version | Updated version |
 |---|---|
 | ![](images/webpage_before.png) | ![](images/webpage_after.png) |
 
-![Real web page result](images/webpage_result.png)
+![Second page result](images/webpage_result.png)
 
 - The changed title word is boxed.
 - The new price and the new button color are boxed together. They are less than 25 pixels apart,
@@ -286,9 +292,12 @@ the button color, and moved the footer 14 pixels down.
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python samples/make_samples.py   # regenerate the sample pair
-.venv/bin/streamlit run app.py             # open the interface, upload samples/before.png and samples/after.png
+.venv/bin/streamlit run app.py   # open the interface, upload samples/before.png and samples/after.png
 ```
+
+The sample screenshots were taken with Google Chrome from `samples/before.html` and
+`samples/after.html`, in a window of 1280 × 800 pixels. On another computer the fonts may look
+different, but both pages change together, so the comparison works the same way.
 
 We also cloned the repository into an empty folder and followed the README from the beginning.
 The installation and the interface worked without errors.

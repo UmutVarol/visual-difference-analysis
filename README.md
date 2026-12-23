@@ -18,7 +18,7 @@
 |---|---|
 | [`visual_diff.py`](visual_diff.py) | Image processing: difference → threshold → morphology → contours → boxes / Görüntü işleme adımları |
 | [`app.py`](app.py) | Streamlit user interface / Streamlit arayüzü |
-| [`samples/`](samples) | Sample screenshots and the script that draws them / Örnek ekran görüntüleri ve onları çizen script |
+| [`samples/`](samples) | Sample screenshots and the web pages they show / Örnek ekran görüntüleri ve ait oldukları web sayfaları |
 | [`docs/`](docs) | Report, presentation, figures, development log / Rapor, sunum, görseller, geliştirme günlüğü |
 
 | Earlier version / Önceki sürüm | Updated version / Güncel sürüm |
@@ -102,7 +102,8 @@ python3 -m venv .venv
 
 Windows'ta `python3` yerine `python`, `.venv/bin/` yerine `.venv\Scripts\` kullanın.
 
-Örnek görüntü çiftini yeniden üretmek için: `.venv/bin/python samples/make_samples.py`
+Örnek görüntüler, `samples/before.html` ve `samples/after.html` sayfalarının Chrome'da 1280×800 boyutunda
+alınmış ekran görüntüleridir.
 
 ### Kullanım
 
@@ -204,7 +205,8 @@ python3 -m venv .venv
 
 On Windows, use `python` instead of `python3` and `.venv\Scripts\` instead of `.venv/bin/`.
 
-To regenerate the sample image pair: `.venv/bin/python samples/make_samples.py`
+The sample images are screenshots of `samples/before.html` and `samples/after.html`, taken in Chrome at
+1280×800.
 
 ### Usage
 

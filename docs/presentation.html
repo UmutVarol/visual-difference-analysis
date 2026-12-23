@@ -74,7 +74,7 @@
         <figure style="flex: 1"><img src="../samples/before.png"><figcaption>Earlier version</figcaption></figure>
         <figure style="flex: 1"><img src="../samples/after.png"><figcaption>Updated version</figcaption></figure>
       </div>
-      <figure style="width: 54%; margin: 0 auto"><img src="../samples/result.png"><figcaption>Detected differences: 5 changes, 5 boxes</figcaption></figure>
+      <figure style="width: 54%; margin: 0 auto"><img src="../samples/result.png"><figcaption>Detected differences: 6 changes, 6 boxes</figcaption></figure>
     </div>
   </div>
   <div class="foot"><span>Muhammed Umut Varol (220218040) · Zeynep Özdemir (220218038)</span><span>1 / 5</span></div>
@@ -90,11 +90,11 @@
     <div class="steps">
       <div class="step"><span class="chip">1 · Pixel difference</span><img src="images/card_step1.png"><p>Subtract the two images pixel by pixel. <b>Black = same</b>, bright = changed.</p><span class="fn">cv2.absdiff</span></div>
       <div class="step"><span class="chip">2 · Threshold</span><img src="images/card_step2.png"><p>Is the change bigger than 10? Then <b>white</b> (changed), else black.</p><span class="fn">cv2.threshold</span></div>
-      <div class="step"><span class="chip">3 · Morphology</span><img src="images/card_step3.png"><p>Fill small gaps so the digits of one number become <b>one region</b>.</p><span class="fn">cv2.morphologyEx</span></div>
+      <div class="step"><span class="chip">3 · Morphology</span><img src="images/card_step3.png"><p>Fill the gaps so the changed digits of one price become <b>one region</b>.</p><span class="fn">cv2.morphologyEx</span></div>
       <div class="step"><span class="chip">4 · Contours</span><img src="images/card_step4.png"><p>Trace the <b>outline</b> of each white region.</p><span class="fn">cv2.findContours</span></div>
       <div class="step"><span class="chip">5 · Bounding box</span><img src="images/card_step5.png"><p>Draw the smallest <b>rectangle</b> around each outline.</p><span class="fn">cv2.boundingRect</span></div>
     </div>
-    <div class="callout">Notice: in 48,920 → 52,340 the last <b>0</b> did not change, so it is not inside the box. The tool marks <b>only the pixels that really changed</b>.</div>
+    <div class="callout">Notice: in $14.50 → $24.90 the last <b>0</b> did not change, so it is <b>outside</b> the box. The <b>4</b> did not change either, but step 3 joined the digits around it.</div>
   </div>
   <div class="foot"><span></span><span>2 / 5</span></div>
 </section>
@@ -112,18 +112,18 @@
         <figure><img src="images/gray_before.png"><figcaption>Before</figcaption></figure>
         <figure><img src="images/gray_after.png"><figcaption>After</figcaption></figure>
         <figure><img src="images/gray_mask_grayscale.png"><figcaption>Gray: <b>0</b> changed pixels</figcaption></figure>
-        <figure><img src="images/gray_mask_color.png"><figcaption>Color: <b>1,048</b> changed pixels</figcaption></figure>
+        <figure><img src="images/gray_mask_color.png"><figcaption>Color: <b>499</b> changed pixels</figcaption></figure>
       </div>
       <p style="margin-top: 12px">We compare blue, green and red <b>separately</b>.</p>
     </div>
     <div class="card" style="flex: 1">
       <h2>2 · One box per change</h2>
-      <p>A changed number is many separate white pieces. <b>Closing</b> grows the pieces until they touch, then shrinks them back, so the box stays tight.</p>
+      <p>One changed price is several separate white pieces. <b>Closing</b> grows the pieces until they touch, then shrinks them back, so the box stays tight.</p>
       <table style="margin-top: 14px">
         <tr><th>Gap filled</th><th>Boxes</th><th></th></tr>
-        <tr><td>none</td><td>10</td><td class="muted">number split into many boxes</td></tr>
-        <tr><td>5–15 px</td><td>6</td><td class="muted">number still split in two</td></tr>
-        <tr class="hl"><td>25 px</td><td>5</td><td>one box for each change ✓</td></tr>
+        <tr><td>none</td><td>9</td><td class="muted">changes split into pieces</td></tr>
+        <tr><td>5–23 px</td><td>7</td><td class="muted">price still split in two</td></tr>
+        <tr class="hl"><td>25 px</td><td>6</td><td>one box for each change ✓</td></tr>
       </table>
       <p style="margin-top: 14px" class="muted">Also: we use <b>absolute difference</b>. Plain subtraction of 8-bit values wraps around (5 − 10 = 251), which would look like a huge change.</p>
     </div>
@@ -141,17 +141,17 @@
       <figure><img src="images/ui_screenshot.png"><figcaption>Our interface: earlier, updated and detected differences side by side</figcaption></figure>
       <ul>
         <li>Wrong size or broken file → clear <b>error message</b>, no crash.</li>
-        <li>Full-page screenshot (1920 × 6000) in about <b>0.13 s</b>.</li>
+        <li>Full-page screenshot (1920 × 6000) in about <b>0.12 s</b>.</li>
       </ul>
     </div>
     <div style="flex: 1; display: flex; flex-direction: column; gap: 16px">
       <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px">
-        <div class="card stat" style="padding: 12px 6px"><div class="big" style="font-size: 28px; white-space: nowrap">5/5</div><div class="label">changes found</div></div>
+        <div class="card stat" style="padding: 12px 6px"><div class="big" style="font-size: 28px; white-space: nowrap">6/6</div><div class="label">changes found</div></div>
         <div class="card stat" style="padding: 12px 6px"><div class="big" style="font-size: 28px; white-space: nowrap">0</div><div class="label">false boxes</div></div>
         <div class="card stat" style="padding: 12px 6px"><div class="big" style="font-size: 28px; white-space: nowrap">~20 ms</div><div class="label">per comparison</div></div>
         <div class="card stat" style="padding: 12px 6px"><div class="big" style="font-size: 28px; white-space: nowrap">0</div><div class="label">boxes, same page</div></div>
       </div>
-      <figure><img src="images/webpage_result.png"><figcaption>A real web page, screenshots from Chrome: changed title, price + button color (close together, one box), footer moved down</figcaption></figure>
+      <figure><img src="images/webpage_result.png"><figcaption>A second page: changed title, price + button color (close together, one box), footer moved down</figcaption></figure>
     </div>
   </div>
   <div class="foot"><span></span><span>4 / 5</span></div>

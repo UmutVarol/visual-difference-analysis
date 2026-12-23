@@ -48,7 +48,7 @@ Image Processing Project/
 ├── app.py            # Streamlit arayüzü (yükle → karşılaştır → göster)
 ├── visual_diff.py    # Görüntü işleme fonksiyonları (OpenCV + NumPy)
 ├── samples/          # Denemek için örnek önce/sonra görüntüleri
-│   └── make_samples.py   # örnek çifti üreten yardımcı betik (uygulamanın parçası değil)
+│   └── before.html, after.html   # örnek ekran görüntülerinin alındığı iki sayfa
 ├── requirements.txt
 ├── README.md
 └── docs/ROADMAP.md
@@ -161,6 +161,13 @@ Her faz sonunda: çalışan kod → ne yaptığımızın ve kavramların açıkl
   `docs/presentation.html`. Sunum ve rapor görselleri `docs/images/` altında; arayüz ekran görüntüsü
   gerçek yüklemeyle alındı. README'ye doküman ve dosya tabloları eklendi. Türkçe çalışma dökümanı
   repoya konmadı, ders klasöründe duruyor.
+- [x] **Örnek görüntüler yenilendi** — 2026-12-23: Panel görünümlü örnek çift yerine kahve mağazası sayfası
+  kondu (`samples/before.html` / `after.html`, Chrome ile 1280x800 ekran görüntüsü); `make_samples.py` kaldırıldı.
+  6 değişiklik: sepet 2→3, buton kırmızı→yeşil, NEW rozeti 1. üründen kalktı ve 3. ürüne eklendi, fiyat
+  $14.50→$24.90, "Last 5 bags" koyu kırmızı→koyu yeşil. Yeni ölçümler: 6/6 kutu, yanlış kutu 0, 11.904 piksel,
+  ~11 ms; gri tonlama 0 piksel, 3 kanal 499; kernel yok 9, 5–23 → 7, 25 → 6 kutu; JPEG 75: 6 kutu;
+  1920x6000: ~120 ms. Yukarıdaki eski kayıtlardaki sayılar önceki örnek çifte aittir. Rapor, sunum ve
+  README güncellendi.
 
 ## 7. Açık sorular
 
