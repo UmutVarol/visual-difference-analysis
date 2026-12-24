@@ -208,8 +208,8 @@ visual-difference-analysis/
 │   └── result.png      detected differences
 └── docs/
     ├── REPORT.md         this report (report.pdf is the same report as PDF)
-    ├── presentation.pdf  5-page presentation (source: presentation.html)
-    ├── ROADMAP.md        development plan and log (in Turkish)
+    ├── presentation.pdf  5-slide presentation (also as presentation.pptx; source: presentation.html)
+    ├── DEVELOPMENT.md    development phases and decisions
     └── images/           figures used in the report and the presentation
 ```
 
