@@ -12,7 +12,7 @@
 | Document / Doküman | Link |
 |---|---|
 | Project report / Proje raporu | [docs/REPORT.md](docs/REPORT.md) · [PDF](docs/report.pdf) |
-| Presentation (5 pages) / Sunum (5 sayfa) | [docs/presentation.pdf](docs/presentation.pdf) |
+| Presentation (5 pages) / Sunum (5 sayfa) | [PowerPoint](docs/presentation.pptx) · [PDF](docs/presentation.pdf) |
 
 | File / Dosya | Purpose / Amaç |
 |---|---|
